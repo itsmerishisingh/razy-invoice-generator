@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAZY Invoice Generator — clean invoices in your browser</title>
+<meta name="description" content="Create a clean invoice with items, discount and tax, then print or save it as a PDF. Everything stays in your browser. Built by Rishi Singh (RAZY).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231c1917'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'>r</text><circle cx='74' cy='30' r='8' fill='%23c8f169'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">RAZY · Browser tool</p>
+  <h1>Invoice Generator</h1>
+  <p class="lede">Add your items, discount and tax. Totals update live, and you can print or save a clean PDF. Nothing is uploaded — your details stay in this browser.</p>
+
+  <section class="card" aria-label="Invoice details">
+    <div class="grid">
+      <div><label for="from">From (your name / business)</label><input id="from" placeholder="e.g. RAZY Studio" autocomplete="organization"></div>
+      <div><label for="to">Billed to</label><input id="to" placeholder="Client name" autocomplete="name"></div>
+      <div><label for="number">Invoice number</label><input id="number" value="INV-0001"></div>
+      <div><label for="date">Date</label><input id="date" type="date"></div>
+    </div>
+
+    <table aria-label="Invoice items">
+      <thead><tr><th>Item</th><th style="width:90px">Qty</th><th style="width:130px">Rate (₹)</th><th style="width:130px">Total</th><th style="width:44px"><span class="no-print"> </span></th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+    <div class="row no-print"><button class="ghost" id="add" type="button">+ Add item</button></div>
+
+    <div class="grid">
+      <div><label for="discount">Discount (%)</label><input id="discount" type="number" min="0" max="100" value="0"></div>
+      <div><label for="tax">Tax / GST (%)</label><input id="tax" type="number" min="0" max="100" value="0"></div>
+    </div>
+
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+      <div class="stat"><span>Discount</span><b id="discountOut">₹0</b></div>
+      <div class="stat"><span>Tax</span><b id="taxOut">₹0</b></div>
+      <div class="stat"><span>Grand total</span><b id="grand">₹0</b></div>
+    </div>
+    <p id="errors" role="alert" style="color:#b91c1c"></p>
+    <div class="row no-print">
+      <button class="accent" id="print" type="button">Print / Save PDF</button>
+      <button class="ghost" id="sample" type="button">Load sample</button>
+      <button class="ghost" id="clear" type="button">Clear</button>
+    </div>
+  </section>
+  <footer>Built by Rishi Singh (RAZY) · Plain HTML, CSS and JavaScript · No sign-up, no uploads.</footer>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
